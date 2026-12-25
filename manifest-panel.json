@@ -1,0 +1,17 @@
+{
+  "id": "./panel.html",
+  "name": "Pir Yakıt",
+  "short_name": "Pir Yakıt",
+  "start_url": "./panel.html",
+  "scope": "./panel.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#163050",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "316x340",
+      "type": "image/png"
+    }
+  ]
+}

@@ -310,19 +310,26 @@
     padding: 8px 14px; border-radius: 2px; border: 1px solid #0f2342; font-size: 13px; font-weight: 700;
     display: none; box-shadow: 0 3px 10px rgba(0,0,0,0.2); z-index: 250;
   }
+
+  /* Otomatik tarih alanı */
+  .td-kutu { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+  .td-kutu.elle { background: #fffbeb; border-color: #e6c677; }
+  .td-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .td-ust b { font-size: 15px; font-variant-numeric: tabular-nums; } .td-ust small { font-size: 12px; font-weight: 700; color: #155231; margin-left: 6px; }
+  .td-kutu.elle small { color: #92400e; }
+  .td-ust button, .td-sec button { border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; padding: 7px 11px; font: inherit; font-size: 12.5px; font-weight: 700; color: #334155; min-height: 36px; cursor: pointer; }
+  .td-sec { display: none; margin-top: 8px; gap: 6px; flex-wrap: wrap; align-items: center; } .td-kutu.acik .td-sec { display: flex; }
+  .td-sec button.on { background: #163050; border-color: #163050; color: #fff; } .td-sec input[type="date"] { flex: 1; min-width: 140px; margin: 0; }
 </style>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest-saha.json">
+<meta name="apple-mobile-web-app-title" content="Pir Saha">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#163050">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon.png">
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => null));
 </script>
 </head>
 <body>
@@ -340,8 +347,8 @@ if ("serviceWorker" in navigator) {
   </header>
 
   <div class="tabs">
-    <button class="tab active" onclick="setTab('uretim', this)">1. Günlük</button>
-    <button class="tab" onclick="setTab('kayitlar', this)">2. Kayıtlar (<span id="recCount">0</span>)</button>
+    <button class="tab active" onclick="sekme('uretim', this)">1. Günlük</button>
+    <button class="tab" onclick="sekme('kayitlar', this)">2. Kayıtlar (<span id="recCount">0</span>)</button>
   </div>
 
   <!-- ANA PANEL -->
@@ -472,14 +479,14 @@ if ("serviceWorker" in navigator) {
 })(typeof window !== "undefined" ? window : globalThis, {
   version: "2026-12-20",
   malzemeler: [
-    "Yaş Pirina",
+    "Pirina",
     "Gün Kurusu Pirina",
-    "Kümes Talaşı",
+    "Talaş",
     "Odun Talaşı",
     "Zeytin Yaprağı",
-    "Kesim Atığı (Çam)",
-    "Kök Odunu (Çam)",
-    "Kesim Atığı (Zeytin)",
+    "Kesim Artığı Çam",
+    "Kök Odunu Çam",
+    "Kesim Artığı Zeytin",
     "Pamuk Tozu",
     "Kekik",
     "Hurda Odun",
@@ -527,24 +534,24 @@ if ("serviceWorker" in navigator) {
     "Su", "Mazot", "Mazot Alımı", "Kum", "Çimento", "Hurda Demir", "Kimyasal"
   ],
   kantarMalzemeKurallari: {
-    "PRINA": { cat: "DIS_YAKIT", std: "Yaş Pirina" },
-    "PIRINA": { cat: "DIS_YAKIT", std: "Yaş Pirina" },
-    "YAS PRINA": { cat: "DIS_YAKIT", std: "Yaş Pirina" },
-    "YAS PIRINA": { cat: "DIS_YAKIT", std: "Yaş Pirina" },
+    "PRINA": { cat: "DIS_YAKIT", std: "Pirina" },
+    "PIRINA": { cat: "DIS_YAKIT", std: "Pirina" },
+    "YAS PRINA": { cat: "DIS_YAKIT", std: "Pirina" },
+    "YAS PIRINA": { cat: "DIS_YAKIT", std: "Pirina" },
     "GUN KURUSU PRINA": { cat: "DIS_YAKIT", std: "Gün Kurusu Pirina" },
     "GUN KURUSU PIRINA": { cat: "DIS_YAKIT", std: "Gün Kurusu Pirina" },
-    "TALAS": { cat: "DIS_YAKIT", std: "Kümes Talaşı" },
-    "KUMES TALASI": { cat: "DIS_YAKIT", std: "Kümes Talaşı" },
-    "TAVUK ALTLIGI": { cat: "DIS_YAKIT", std: "Kümes Talaşı" },
+    "TALAS": { cat: "DIS_YAKIT", std: "Talaş" },
+    "KUMES TALASI": { cat: "DIS_YAKIT", std: "Talaş" },
+    "TAVUK ALTLIGI": { cat: "DIS_YAKIT", std: "Talaş" },
     "ODUN TALASI": { cat: "DIS_YAKIT", std: "Odun Talaşı" },
     "ZEYTIN YAPRAGI": { cat: "DIS_YAKIT", std: "Zeytin Yaprağı" },
     "ZEYTIN YAPRAK": { cat: "DIS_YAKIT", std: "Zeytin Yaprağı" },
-    "KESIM ARTIGI CAM": { cat: "DIS_YAKIT", std: "Kesim Atığı (Çam)" },
-    "KESIM ATIGI CAM": { cat: "DIS_YAKIT", std: "Kesim Atığı (Çam)" },
-    "ORMAN ARTIGI": { cat: "DIS_YAKIT", std: "Kesim Atığı (Çam)" },
-    "KESIM ARTIGI": { cat: "DIS_YAKIT", std: "Kesim Atığı (Çam)" },
-    "KOK ODUNU CAM": { cat: "DIS_YAKIT", std: "Kök Odunu (Çam)" },
-    "KESIM ARTIGI ZEYTIN": { cat: "DIS_YAKIT", std: "Kesim Atığı (Zeytin)" },
+    "KESIM ARTIGI CAM": { cat: "DIS_YAKIT", std: "Kesim Artığı Çam" },
+    "KESIM ATIGI CAM": { cat: "DIS_YAKIT", std: "Kesim Artığı Çam" },
+    "ORMAN ARTIGI": { cat: "DIS_YAKIT", std: "Kesim Artığı Çam" },
+    "KESIM ARTIGI": { cat: "DIS_YAKIT", std: "Kesim Artığı Çam" },
+    "KOK ODUNU CAM": { cat: "DIS_YAKIT", std: "Kök Odunu Çam" },
+    "KESIM ARTIGI ZEYTIN": { cat: "DIS_YAKIT", std: "Kesim Artığı Zeytin" },
     "PAMUK TOZU": { cat: "DIS_YAKIT", std: "Pamuk Tozu" },
     "KEKIK": { cat: "DIS_YAKIT", std: "Kekik" },
     "HURDA ODUN": { cat: "DIS_YAKIT", std: "Hurda Odun" },
@@ -1631,7 +1638,7 @@ const PROD_KEY = "kinik_bes_orhan_prod_v1";
 const MAT_LIST_KEY = "kinik_bes_orhan_mats_v1";
 const SEED_KEY = "kinik_bes_orhan_seed_20261220";
 
-const DEFAULT_MATERIALS = ["Yaş Pirina", "Gün Kurusu Pirina", "Kümes Talaşı", "Odun Talaşı", "Zeytin Yaprağı", "Pamuk Tozu", "Kekik", "Mısır Koçanı", "Mısır Sapı", "Kırılmış Malzeme (Yeni Saha)", "Kırılmış Malzeme (Kapalı Stok)", "Kesim Atığı (Çam)", "Kök Odunu (Çam)", "Palamut Küspesi"];
+const DEFAULT_MATERIALS = ["Pirina", "Gün Kurusu Pirina", "Talaş", "Odun Talaşı", "Zeytin Yaprağı", "Pamuk Tozu", "Kekik", "Mısır Koçanı", "Mısır Sapı", "Kırılmış Malzeme (Yeni Saha)", "Kırılmış Malzeme (Kapalı Stok)", "Kesim Artığı Çam", "Kök Odunu Çam", "Palamut Küspesi"];
 
 const DEFAULT_RECIPE = {
   updatedAt: "2026-12-16",
@@ -1639,9 +1646,9 @@ const DEFAULT_RECIPE = {
   items: [
     { name: "Kırılmış Malzeme (Yeni Saha)", ton: 4.0 },
     { name: "Kırılmış Malzeme (Kapalı Stok)", ton: 0 },
-    { name: "Kümes Talaşı", ton: 4.5 },
+    { name: "Talaş", ton: 4.5 },
     { name: "Gün Kurusu Pirina", ton: 0 },
-    { name: "Yaş Pirina", ton: 6.0 },
+    { name: "Pirina", ton: 6.0 },
     { name: "Pamuk Tozu", ton: 0.5 },
     { name: "Kekik", ton: 0 },
     { name: "Zeytin Yaprağı", ton: 0 }
@@ -1649,38 +1656,15 @@ const DEFAULT_RECIPE = {
 };
 
 const SAHA_DURUMLARI = ["Şu an yakılan", "Dün yakılan", "Yarın yakılacak"];
-const SEED_PROD = [
-  {
-    id: 1766180000000,
-    tarih: "2026-12-19",
-    hafta: "2026-W51",
-    durum: "Şu an yakılan",
-    stokAlan: "1. Alan",
-    gunduz: 8,
-    pasa: 8,
-    gece: 8,
-    toplamParti: 24,
-    batchTon: 15,
-    toplamKg: 360000,
-    not: "19.12.2026 saha gerçekleşen (24 parti)",
-    items: [
-      { name: "Kırılmış Malzeme (Yeni Saha)", tonPerBatch: 4.0, kg: 96000, pct: 26.67 },
-      { name: "Kırılmış Malzeme (Kapalı Stok)", tonPerBatch: 0, kg: 0, pct: 0 },
-      { name: "Kümes Talaşı", tonPerBatch: 4.5, kg: 108000, pct: 30.0 },
-      { name: "Gün Kurusu Pirina", tonPerBatch: 0, kg: 0, pct: 0 },
-      { name: "Yaş Pirina", tonPerBatch: 6.0, kg: 144000, pct: 40.0 },
-      { name: "Pamuk Tozu", tonPerBatch: 0.5, kg: 12000, pct: 3.33 },
-      { name: "Kekik", tonPerBatch: 0, kg: 0, pct: 0 },
-      { name: "Zeytin Yaprağı", tonPerBatch: 0, kg: 0, pct: 0 }
-    ]
-  }
-];
+const SEED_PROD = [];
+const ORNEK_ID = 1766180000000; // eski sürümün örnek kaydı
 
 // 21.12.2026 öncesi kayıtlardaki eski adlar → pir_ortak_listeler.js adları
 const ESKI_MALZEME_ADLARI = {
-  "Pirina (Yaş)": "Yaş Pirina",
+  "Yaş Pirina": "Pirina", "Kümes Talaşı": "Talaş", "Kesim Atığı (Çam)": "Kesim Artığı Çam", "Kesim Atığı (Zeytin)": "Kesim Artığı Zeytin", "Kök Odunu (Çam)": "Kök Odunu Çam", "Kesim Atığı (Yeni Saha)": "Kırılmış Malzeme (Yeni Saha)", "Kapalı Stok (Odun)": "Kırılmış Malzeme (Kapalı Stok)",
+  "Pirina (Yaş)": "Pirina",
   "Pirina (Gün Kurusu)": "Gün Kurusu Pirina",
-  "Talaş (Kümes)": "Kümes Talaşı",
+  "Talaş (Kümes)": "Talaş",
   "Talaş (Odun)": "Odun Talaşı",
   "Mısır Sapı (Balya)": "Mısır Sapı"
 };
@@ -1722,6 +1706,55 @@ function shiftDateISO(iso, delta) {
   d.setDate(d.getDate() + delta);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
+/* ========== OTOMATİK TARİH & GÜN DEĞİŞİMİ ==========
+   Tarihler cihazın takviminden kendiliğinden gelir. İstisna için "Değiştir" açılır; kayıttan sonra tarih otomatiğe döner. */
+function gunISO(kacGunOnce) {
+  const d = new Date(); d.setDate(d.getDate() - kacGunOnce);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+const GUN_ADI = ["Bugün", "Dün", "2 gün önce"];
+function tarihAlani(id, oto, gunler) {
+  return `<div class="td-kutu" id="${id}_kutu" data-oto="${oto}">
+    <div class="td-ust"><div><b id="${id}_yazi"></b><small id="${id}_ek"></small></div><button type="button" onclick="document.getElementById('${id}_kutu').classList.toggle('acik')">Değiştir</button></div>
+    <div class="td-sec">${gunler.map(g => `<button type="button" data-g="${g}" onclick="tarihSec('${id}', gunISO(${g}))">${GUN_ADI[g]}</button>`).join("")}<input type="date" id="${id}" value="${gunISO(oto)}" max="${gunISO(0)}" onchange="syncWizSummaries()" aria-label="Başka tarih"></div>
+  </div>`;
+}
+function tarihSec(id, iso) {
+  document.getElementById(id).value = iso;
+  document.getElementById(id + "_kutu").classList.remove("acik");
+  syncWizSummaries();
+}
+function tarihYenile(id) {
+  const inp = document.getElementById(id), kutu = document.getElementById(id + "_kutu");
+  if (!inp || !kutu) return;
+  const oto = Number(kutu.dataset.oto);
+  if (!inp.value) inp.value = gunISO(oto);
+  if (inp.value > gunISO(0)) { inp.value = gunISO(oto); showToast("İleri tarih seçilemez."); }
+  const v = inp.value, fark = [0, 1, 2].find(g => gunISO(g) === v);
+  document.getElementById(id + "_yazi").textContent = fmtDateTR(v);
+  document.getElementById(id + "_ek").textContent = (fark === undefined ? "" : GUN_ADI[fark] + " · ") + (v === gunISO(oto) ? "otomatik" : "elle seçildi");
+  kutu.classList.toggle("elle", v !== gunISO(oto));
+  kutu.querySelectorAll("[data-g]").forEach(b => b.classList.toggle("on", gunISO(Number(b.dataset.g)) === v));
+}
+let _acikGun = gunISO(0);
+function tarihBasligi() { document.getElementById("todayInfo").textContent = `${fmtDateTR(todayISO())} · ${getISOWeek(todayISO())}`; }
+// Uygulama açık kalsa da gün değişince form, tarih ve liste yeni güne geçer
+function gunKontrol(donus) {
+  if (gunISO(0) === _acikGun) return;
+  if (!donus && formDolu()) return; // tam gece yarısı yazılıyorsa bölme; kayıttan ya da uygulamaya dönüşten sonra geçer
+  _acikGun = gunISO(0); editingId = null;
+  document.querySelectorAll(".overlay.open, #shareOverlay.open, #photoOverlay.open").forEach(x => x.classList.remove("open"));
+  tarihBasligi(); yeniGunCiz();
+  showToast("Yeni gün: temiz sayfa açıldı.");
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) gunKontrol(true); });
+window.addEventListener("pageshow", () => gunKontrol(true));
+setInterval(() => { if (!document.hidden) gunKontrol(false); }, 20000);
+function formDolu() {
+  return editingId !== null || recEditing || document.getElementById("p_recConf")?.value === "1" || document.getElementById("p_karisimYok")?.value === "1"
+    || ["p_gece", "p_gunduz", "p_pasa"].some(id => Number(document.getElementById(id)?.value) > 0) || !!(document.getElementById("p_not")?.value || "").trim();
+}
+function yeniGunCiz() { setTab("uretim"); renderLog(); }
 function defaultSahaReportDate() {
   // Orhan Bey sabah işe geldiğinde (fix) bir önceki günün (00.00–24.00) verisini girer → varsayılan = DÜN
   return shiftDateISO(todayISO(), -1);
@@ -1926,7 +1959,7 @@ function loadRecipeHist() {
 function loadProd() {
   try {
     const raw = localStorage.getItem(PROD_KEY) || "[]";
-    const arr = JSON.parse(raw);
+    const arr = JSON.parse(raw).filter(r => r && r.id !== ORNEK_ID);
     arr.forEach(r => { r.items = stdItems(r.items); });
     const now = JSON.stringify(arr);
     if (now !== raw) localStorage.setItem(PROD_KEY, now);
@@ -1944,6 +1977,10 @@ function ensureSeed() {
   localStorage.setItem(SEED_KEY, "1");
 }
 
+function sekme(t, btn) {
+  if (currentTab === "uretim" && t !== "uretim" && formDolu() && !confirm("Kaydedilmemiş giriş silinecek. Devam edilsin mi?")) return;
+  setTab(t, btn);
+}
 function setTab(t, btn) {
   currentTab = t;
   editingId = null;
@@ -1988,13 +2025,13 @@ function renderMain() {
           </div>
           <div class="wiz-body">
             <label>Tarih <span id="p_tarHint" style="font-weight:700; color:#155231; margin-left:4px;"></span></label>
-            <input type="date" id="p_tar" value="${defaultSahaReportDate()}" onchange="syncWizSummaries()" style="font-weight:700; color:#0b57d0; background:#fff9db; border:1.5px solid #d4a72c; margin-bottom:8px;">
+            ${tarihAlani("p_tar", 1, [1, 2])}
             <button type="button" id="karisimYokBtn" onclick="toggleKarisimYok()" style="width:100%; padding:9px 12px; margin-bottom:10px; font-size:13px; font-weight:700; border:1.5px solid #d97706; background:#fffbeb; color:#92400e; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:space-between;">
               <span>O gün karışım yapılmadı</span><span id="karisimYokChk"></span>
             </button>
             <div id="karisimYokPanel" style="display:none; background:#fffbeb; border:1px solid #f59e0b; border-radius:6px; padding:10px; margin-bottom:10px;">
               <div style="font-size:12.5px; color:#78350f; margin-bottom:6px;"><b>Not (isteğe bağlı):</b> ör. Pazar tatil, kırıcı bakımı, stoktan yakıldı</div>
-              <input type="text" id="p_kyNot" placeholder="Kısa açıklama yazabilirsiniz..." style="width:100%; padding:8px; border:1px solid #d97706; border-radius:4px; margin-bottom:8px; box-sizing:border-box;">
+              <input type="text" id="p_kyNot" maxlength="200" placeholder="Kısa açıklama yazabilirsiniz..." style="width:100%; padding:8px; border:1px solid #d97706; border-radius:4px; margin-bottom:8px; box-sizing:border-box;">
               <button type="button" class="btn btn-primary" style="width:100%; padding:10px; font-size:13.5px; background:#b45309; border-color:#92400e;" onclick="saveProd()">Karışım Yapılmadı · Kaydet &amp; QR Üret</button>
             </div>
             <div id="recViewBox">
@@ -2073,7 +2110,7 @@ function renderMain() {
             <div class="live-calc" id="liveCalc" style="margin-top:8px;"></div>
             <div style="margin-top:10px;">
               <label style="margin-top:0;">Not <span style="font-weight:500; color:var(--muted);">(isteğe bağlı · raporda altta görünür)</span></label>
-              <textarea id="p_not" rows="2" autocomplete="off" enterkeyhint="done" placeholder="Varsa saha notu (ör. yakıt geçiş saati, arıza, nem durumu)..." oninput="syncWizSummaries()" style="width:100%; padding:8px 10px; font-family:inherit; font-size:13.5px; color:#0b57d0; background:#fff9db; border:1.5px solid #d4a72c; border-radius:0; resize:vertical;"></textarea>
+              <textarea id="p_not" maxlength="200" rows="2" autocomplete="off" enterkeyhint="done" placeholder="Varsa saha notu (ör. yakıt geçiş saati, arıza, nem durumu)..." oninput="syncWizSummaries()" style="width:100%; padding:8px 10px; font-family:inherit; font-size:13.5px; color:#0b57d0; background:#fff9db; border:1.5px solid #d4a72c; border-radius:0; resize:vertical;"></textarea>
             </div>
             <details id="optDetails" style="margin-top:6px;">
               <summary class="opt-toggle">+ Mısır Balyası (t)</summary>
@@ -2136,10 +2173,9 @@ function renderSettings() {
       </div>
     </div>
     <div class="settings-sec">
-      <div class="settings-sec-title">Yedek &amp; Sıfırlama</div>
+      <div class="settings-sec-title">Yedek</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sec" style="font-size:12.5px; padding:7px 12px;" onclick="document.getElementById('photoRestoreInp').click()">Fotoğraftan Geri Yükle (PNG)</button>
-        <button type="button" class="btn btn-danger" style="font-size:12.5px; padding:7px 12px;" onclick="clearAll()">Tüm Kayıtları Sıfırla</button>
       </div>
     </div>`;
 }
@@ -2412,17 +2448,14 @@ function toggleKarisimYok(forceVal) {
   else syncWizSummaries();
 }
 function syncWizSummaries() {
+  tarihYenile("p_tar");
   const tar = document.getElementById("p_tar")?.value || defaultSahaReportDate();
   const dShort = fmtDayShortTR(tar);
   const nextShort = fmtNextDayShortTR(tar);
-  const isTodaySel = tar === todayISO();
   const isYestSel = tar === shiftDateISO(todayISO(), -1);
-  const tarHint = document.getElementById("p_tarHint");
-  if (tarHint) {
-    if (isYestSel) { tarHint.textContent = "· Dün (00.00–24.00)"; tarHint.style.color = "#155231"; }
-    else if (isTodaySel) { tarHint.textContent = "· Bugün mü? (sabah girişte genelde dün seçilir)"; tarHint.style.color = "#b45309"; }
-    else { tarHint.textContent = ""; }
-  }
+  // Bu gün için kayıt varsa söyle
+  const kayit = editingId === null && loadProd().find(x => x.tarih === tar), tarHint = document.getElementById("p_tarHint");
+  if (tarHint) tarHint.textContent = kayit ? "✓ Bu günün kaydı girilmiş (2. Kayıtlar)" : "";
   const sBanner = document.getElementById("shiftDateBanner");
   if (sBanner) {
     sBanner.textContent = `${fmtDateTR(tar)} tarihinde${isYestSel ? " (Dün)" : ""} · 00.00 → 24.00`;
@@ -2529,11 +2562,13 @@ function validateProdForm() {
     showToast("Önce 1. Adım'da reçeteyi teyit edin.");
     return fail("• Önce <b>1. Adım</b>'da reçete oranlarını teyit edin.", 1);
   }
+  if (!getSelectedStokText()) { showToast("Karışımın konduğu stok alanını seçin."); return fail("• 2. adımda <b>stok alanını</b> seçin; lab numuneyi buna göre buluyor.", 2); }
   const errs = [];
   if (!document.getElementById("p_tar")?.value) errs.push("Tarih zorunlu.");
   const vals = ["p_gece", "p_gunduz", "p_pasa"].map(id => document.getElementById(id)?.value ?? "");
   if (vals.some(v => v === "")) errs.push("3 vardiya (00.00-08.00, 08.00-16.00, 16.00-00.00) parti sayısını girin (çalışılmadıysa 0 yazın).");
   else if (vals.map(Number).some(x => !Number.isInteger(x) || x < 0 || x > 40)) errs.push("Parti sayıları 0 ile 40 arasında tam sayı olmalı.");
+  if (!errs.length && vals.map(Number).every(x => x === 0)) errs.push("Üç vardiya da 0. Karışım yapılmadıysa 1. adımdaki <b>O gün karışım yapılmadı</b> düğmesini seçin.");
   const misir = parseNum(document.getElementById("p_misir")?.value);
   if (isNaN(misir) || misir < 0) errs.push("Mısır balyası için geçerli bir tonaj yazın (ör. 2,5).");
   return errs.length ? fail(errs.map(e => "• " + e).join("<br>"), 3) : true;
@@ -2556,7 +2591,8 @@ function saveProd() {
   list = list.filter(x => x.id !== rec.id && x.tarih !== rec.tarih);
   list.push(rec);
   list.sort((a, b) => b.tarih.localeCompare(a.tarih));
-  localStorage.setItem(PROD_KEY, JSON.stringify(list));
+  try { localStorage.setItem(PROD_KEY, JSON.stringify(list)); if (!loadProd().some(x => x.id === rec.id)) throw 0; }
+  catch { closeShareOverlay(); alert("KAYIT YAPILAMADI. Uygulamayı ana ekrandaki ikondan ya da Chrome / Safari ile açıp tekrar deneyin."); return; }
 
   editingId = null;
   activeCard = rec;
@@ -2583,15 +2619,15 @@ function editProd(id) {
   document.getElementById("p_rapTar").textContent = fmtDateTR(editingRapor.tarih);
   document.getElementById("p_tar").value = r.tarih;
   setSelectedStokText(r.stokAlan || "");
-  setDurumVal(r.durum || "Şu an yakılan");
-  if (document.getElementById("p_recConf")) document.getElementById("p_recConf").value = "1";
+  setDurumVal(r.karisimYok ? "Şu an yakılan" : (r.durum || "Şu an yakılan"));
+  if (document.getElementById("p_recConf")) document.getElementById("p_recConf").value = r.karisimYok ? "0" : "1";
   document.getElementById("p_gunduz").value = r.gunduz;
   document.getElementById("p_pasa").value = r.pasa;
   document.getElementById("p_gece").value = r.gece;
   if (document.getElementById("p_misir")) document.getElementById("p_misir").value = r.misirBalyasiKg ? String(r.misirBalyasiKg / 1000).replace(".", ",") : "";
   if (document.getElementById("p_not")) document.getElementById("p_not").value = r.not || "";
   if (r.misirBalyasiKg && document.getElementById("optDetails")) document.getElementById("optDetails").open = true;
-  goStep(3);
+  if (r.karisimYok) { goStep(1); toggleKarisimYok(true); document.getElementById("p_kyNot").value = r.not || ""; document.getElementById("p_not").value = ""; } else goStep(3);
   const eb = document.getElementById("editBanner");
   eb.textContent = `Düzenleme Modu: ${fmtDateTR(r.tarih)} (${r.toplamParti} parti · ${fmtTR(r.toplamKg, 0)} kg)`;
   eb.style.display = "block";
@@ -3193,18 +3229,9 @@ async function restoreFromPhoto(f) {
   } catch (e) { alert("Fotoğraf okunamadı: " + e.message); }
 }
 
-function clearAll() {
-  const onay = prompt("DİKKAT: Tüm imalat kayıtları bu cihazdan silinecek ve geri alınamaz!\nÖnce günlük rapor PNG'lerinin Drive'da olduğundan emin olun; kayıtlar yalnızca o fotoğraflardan geri yüklenir.\nDevam etmek için SİL yazın:");
-  if ((onay || "").trim().toLocaleUpperCase("tr-TR") !== "SİL") { showToast("İşlem iptal edildi."); return; }
-  localStorage.removeItem(PROD_KEY);
-  editingId = null;
-  renderMain();
-  renderLog();
-  showToast("Cihazdaki imalat kayıtları silindi.");
-}
 
-ensureSeed();
-document.getElementById("todayInfo").textContent = `${fmtDateTR(todayISO())} · ${getISOWeek(todayISO())}`;
+try { ensureSeed(); } catch (e) { alert("Bu tarayıcı kayıt tutamıyor. Linki Chrome ya da Safari ile açın."); }
+tarihBasligi();
 renderMain();
 renderLog();
 </script>

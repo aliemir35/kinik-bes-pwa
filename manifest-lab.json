@@ -1,0 +1,17 @@
+{
+  "id": "./lab.html",
+  "name": "Pir Lab",
+  "short_name": "Pir Lab",
+  "start_url": "./lab.html",
+  "scope": "./lab.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#163050",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "316x340",
+      "type": "image/png"
+    }
+  ]
+}
